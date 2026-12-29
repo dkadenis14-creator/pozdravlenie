@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a26">
+<title>С Новым годом, любимая</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#edca89;--cream:#fff2da;--muted:#e4d3bb}
+body{margin:0;min-height:100svh;background:#0b1c19;color:var(--cream);font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card{position:relative;isolation:isolate;width:min(100%,480px);min-height:min(850px,100svh);height:100svh;max-height:1000px;overflow:hidden;background:radial-gradient(ellipse at 48% 32%,#31584a 0%,#173b32 43%,#102921 75%,#0b211c 100%);box-shadow:0 12px 70px #0007}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #e8c18064;border-radius:26px;pointer-events:none;z-index:3}
+.card:after{content:"";position:absolute;inset:18px;border:1px solid #e8c18025;border-radius:22px;pointer-events:none;z-index:3}
+.decor,.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.decor{z-index:-1}.snow{z-index:2;overflow:hidden}
+.flake{position:absolute;top:-12px;background:#fff3dc;border-radius:50%;animation:fall linear infinite;opacity:.65}
+@keyframes fall{to{transform:translate(24px,110svh)}}
+.top{position:absolute;top:max(28px,env(safe-area-inset-top));left:0;right:0;text-align:center;z-index:4;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 34px 85px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s,transform .35s,visibility .35s;overflow:auto}
+.page.active{opacity:1;visibility:visible;transform:none}
+.eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);margin:0 0 15px}
+h1,h2,p{margin:0}h1,h2{font-weight:normal;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(43px,11vw,62px)}h2{font-size:clamp(34px,8.5vw,47px)}
+em{color:var(--gold);font-weight:normal}
+.subtitle{font-size:clamp(16px,4.4vw,20px);line-height:1.55;color:var(--muted);margin:18px 0 0;text-wrap:pretty}
+.action{border:1px solid #f6d79a;border-radius:100px;background:linear-gradient(135deg,#f5dba4,#dcb375);color:#24342a;min-height:54px;padding:13px 23px;font:650 15px/1.25 system-ui,sans-serif;box-shadow:0 5px 24px #dcb37526;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:27px}
+.action:active{transform:scale(.97)}button:focus-visible{outline:2px solid white;outline-offset:4px}
+.art{width:min(190px,48vw);height:145px;margin:0 0 19px;flex-shrink:0;filter:drop-shadow(0 8px 14px #0003)}
+.rule{width:88px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+.letter{font-size:clamp(16px,4.2vw,19px);line-height:1.55;color:var(--cream);margin-top:15px;text-wrap:pretty}
+.letter p+p{margin-top:11px}
+.voucher{width:100%;border:1px solid #e9c58590;border-radius:18px;background:#0c251dc9;padding:22px 12px;box-shadow:0 12px 35px #0003}
+.amount{color:var(--gold);font-size:clamp(42px,11vw,60px);line-height:1.15;letter-spacing:-.05em}
+.footer{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:13px;z-index:5}
+.dots{display:flex;gap:7px;align-items:center}.dot{width:6px;height:6px;border-radius:9px;background:#e8c18055;transition:width .2s}.dot.on{width:20px;background:var(--gold)}
+.back,.restart{border:0;background:transparent;color:var(--gold);font:500 12px system-ui,sans-serif;padding:9px}
+.back{position:absolute;left:25px}.restart{margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:700px){body{padding:24px}.card{height:min(850px,calc(100svh - 48px));min-height:0;border-radius:32px}}
+@media(max-height:650px){.page{padding:61px 31px 62px}.art{height:92px;margin-bottom:10px}.subtitle,.letter{margin-top:10px}.action{margin-top:16px;min-height:45px}.rule{margin-top:10px}.letter p+p{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" aria-label="Новогодняя открытка">
+<svg class="decor" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".5" stop-color="#c5924c"/><stop offset="1" stop-color="#f8d795"/></linearGradient>
+<radialGradient id="red" cx=".28" cy=".25"><stop stop-color="#f99c7e"/><stop offset=".32" stop-color="#c84c40"/><stop offset="1" stop-color="#751e25"/></radialGradient>
+<g id="ball"><path d="M0 -100 V-23" stroke="#d7b276" stroke-width="1"/><rect x="-7" y="-25" width="14" height="8" rx="2" fill="url(#gold)"/><circle r="19" fill="url(#red)"/><path d="M-17 5 Q0 14 17 5" fill="none" stroke="#e9b879" stroke-width="1.5"/><ellipse cx="-7" cy="-8" rx="4" ry="7" fill="#ffe5c4" opacity=".38"/></g>
+<g id="twig"><path d="M0 0 Q28 -7 67 -29" fill="none" stroke="#796443" stroke-width="2"/>
+<g fill="none" stroke-linecap="round" stroke-width="2.4">
+<path d="M4 -1 L-3 -17 M8 -2 L1 11 M13 -4 L5 -21 M17 -5 L10 10 M22 -7 L14 -24 M27 -9 L22 6 M32 -12 L23 -28 M37 -14 L32 1 M42 -17 L33 -32 M47 -20 L43 -5 M52 -22 L44 -36 M57 -25 L55 -12 M62 -27 L57 -39" stroke="#47785b"/>
+<path d="M8 -2 L3 -13 M18 -6 L13 5 M26 -9 L18 -22 M35 -13 L30 -24 M43 -18 L39 -29 M52 -22 L49 -32 M59 -26 L67 -35" stroke="#83a578"/>
+</g></g>
+<g id="bough"><path d="M-18 -14 Q34 17 96 65" fill="none" stroke="#65593c" stroke-width="4"/>
+<use href="#twig" transform="translate(-8 0) rotate(25)"/><use href="#twig" transform="translate(7 9) rotate(70)"/><use href="#twig" transform="translate(23 20) rotate(18)"/><use href="#twig" transform="translate(32 28) rotate(76)"/><use href="#twig" transform="translate(47 39) rotate(29)"/><use href="#twig" transform="translate(60 48) rotate(71)"/>
+<g fill="#b53f35"><circle cx="23" cy="21" r="4"/><circle cx="30" cy="18" r="4"/><circle cx="29" cy="26" r="4"/><circle cx="52" cy="41" r="4"/></g>
+</g>
+</defs>
+<use href="#bough" transform="translate(0 0) scale(1.13)"/><use href="#bough" transform="translate(400 0) scale(-1.13 1.13)"/>
+<use href="#ball" transform="translate(47 120) scale(.8)"/><use href="#ball" transform="translate(358 143) scale(.95)"/>
+<use href="#bough" transform="translate(-8 765) scale(1.25 -1.25)"/><use href="#bough" transform="translate(408 765) scale(-1.25 -1.25)"/>
+<g fill="url(#gold)" opacity=".8"><path d="M92 181 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M310 203 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M66 565 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/><path d="M332 554 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g>
+</svg>
+<div class="snow" aria-hidden="true"></div>
+<div class="top">✦ &nbsp; Новогодняя открытка &nbsp; ✦</div>
+<section class="page active" data-page="0">
+<svg class="art" viewBox="0 0 200 150" aria-hidden="true">
+<defs><linearGradient id="heart" x2=".8" y2="1"><stop stop-color="#f9d99b"/><stop offset=".45" stop-color="#ca8455"/><stop offset="1" stop-color="#f3c681"/></linearGradient></defs>
+<g fill="none" stroke="#e8c180" opacity=".65"><circle cx="100" cy="73" r="60" stroke-dasharray="1 5"/><path d="M22 75h14m-7 -7v14m135 -36h12m-6 -6v12M42 34l8 8m-8 0 8 -8"/></g>
+<path d="M100 121 C86 107 52 85 52 59 C52 33 83 28 100 52 C117 28 148 33 148 59 C148 85 114 107 100 121Z" fill="url(#heart)" stroke="#ffdda2" stroke-width="1.5"/>
+<path d="M100 110 C84 97 60 79 60 60 C60 41 82 37 100 62 C118 37 140 41 140 60 C140 79 116 97 100 110Z" fill="none" stroke="#fff0c7" stroke-width="1" opacity=".8"/>
+<path d="M72 55q6 -8 16 -3" fill="none" stroke="#fff2d6" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<p class="eyebrow">Для тебя, моя любовь</p>
+<h1>С Новым годом,<br><em>моя любимая!</em></h1>
+<div class="rule"></div>
+<p class="subtitle">Эта маленькая открытка — только для тебя.</p>
+<button class="action" data-go="1">Посмотреть подарки <span aria-hidden="true">→</span></button>
+</section>
+<section class="page" data-page="1" inert>
+<svg class="art" viewBox="0 0 200 150" aria-hidden="true">
+<path d="M48 94l53 24 52 -26 -53 -21z" fill="#782d29"/>
+<path d="M51 79v33l49 24 49 -24V79l-49 23z" fill="#a74438" stroke="#e2a56c"/>
+<path d="M100 101v35l49 -24V79z" fill="#792c28"/>
+<path d="M74 90v34l12 6V96zm49 2v33l10 -5V87z" fill="#dfb473"/>
+<g transform="rotate(-13 100 62)"><path d="M46 59l53 25 55 -27 -54 -22z" fill="#d16548" stroke="#f6c489"/><path d="M46 59v12l53 25 55 -27V57l-55 27z" fill="#a84535"/><path d="M91 39l-13 6 54 26 12 -6z" fill="#edc588"/><path d="M94 61q-32 -5 -27 -20 9 -10 28 16 -6 -27 8 -27 15 2 -5 29" fill="none" stroke="#f0c687" stroke-width="5" stroke-linecap="round"/></g>
+<g fill="#edca89"><path d="M32 46l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M159 31l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+</svg>
+<p class="eyebrow">Маленький секрет</p>
+<h2>Подожди, подожди<br><em>с подарками!</em></h2>
+<p class="subtitle">Сначала прочитай кое-что очень важное для меня.</p>
+<button class="action" data-go="2">Посмотреть поздравление <span aria-hidden="true">→</span></button>
+</section>
+<section class="page" data-page="2" inert>
+<p class="eyebrow">От всего сердца</p>
+<h2>Любимая, <em>с праздником!</em></h2>
+<div class="rule"></div>
+<div class="letter">
+<p>Спасибо тебе за этот год, за твоё тепло, улыбку и за все моменты, которые мы разделили вместе.</p>
+<p>Рядом с тобой даже обычные дни становятся особенными. Я хочу, чтобы в новом году ты чаще улыбалась, чувствовала себя любимой и смело исполняла свои мечты.</p>
+<p>Пусть у нас будет ещё больше счастливых дней, уютных вечеров и прекрасных воспоминаний. Я очень тебя люблю!</p>
+</div>
+<button class="action" data-go="3">Посмотреть подарки <span aria-hidden="true">→</span></button>
+</section>
+<section class="page" data-page="3" inert>
+<p class="eyebrow">Твой новогодний подарок</p>
+<div class="voucher">
+<p class="eyebrow">✦ &nbsp; Сертификат &nbsp; ✦</p>
+<div class="amount">3 000 ₽</div>
+<div class="rule"></div>
+<p class="subtitle">В любой магазин косметики</p>
+</div>
+<h2 style="margin-top:24px">Спасибо <em>за год!</em></h2>
+<p class="subtitle">Выбери себе то, что тебе по душе, моя любимая.</p>
+<button class="restart" data-go="0">Начать сначала ↺</button>
+</section>
+<nav class="footer" aria-label="Навигация по открытке">
+<button class="back" hidden>← Назад</button>
+<div class="dots" aria-label="Страница 1 из 4"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</nav>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')], dots=[...document.querySelectorAll('.dot')], back=document.querySelector('.back');
+let current=0;
+function go(n){
+ if(n<0||n>=pages.length||n===current)return;
+ pages[current].classList.remove('active');pages[current].inert=true;
+ current=n;pages[n].inert=false;pages[n].classList.add('active');pages[n].scrollTop=0;
+ dots.forEach((d,i)=>d.classList.toggle('on',i===n));
+ document.querySelector('.dots').setAttribute('aria-label','Страница '+(n+1)+' из 4');
+ back.hidden=n===0;
+ const heading=pages[n].querySelector('h1,h2');heading.tabIndex=-1;heading.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.go))));
+back.addEventListener('click',()=>go(current-1));
+const snow=document.querySelector('.snow');
+for(let i=0;i<42;i++){
+ const f=document.createElement('i');f.className='flake';
+ const size=2+(i*17%29)/10;
+ Object.assign(f.style,{left:(i*37%100)+'%',width:size+'px',height:size+'px',animationDuration:(9+i*7%12)+'s',animationDelay:-(i*13%21)+'s',opacity:String(.25+(i*3%6)/10)});
+ snow.appendChild(f);
+}
+</script>
+</body>
+</html>
